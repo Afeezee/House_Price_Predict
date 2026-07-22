@@ -1,0 +1,15 @@
+# Demo credentials — CHANGE before any real deployment/demo.
+# Default login: username "bassey", password "changeme123"
+# Generate a new hash with: python -c "import streamlit_authenticator as stauth; print(stauth.Hasher.hash('yourpassword'))"
+
+credentials:
+  usernames:
+    bassey:
+      name: Bassey Isaac
+      email: bassey.isaac@example.com
+      password: $2b$12$t3MUKahdGc5T.S1b/iShY.DCQGBdx9x3NaN508Bl2wKut.pQMGDVu
+
+cookie:
+  name: house_price_monitor_auth
+  key: change_this_random_signing_key_before_deployment
+  expiry_days: 1

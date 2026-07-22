@@ -1,0 +1,18 @@
+{
+  "versions": [
+    {
+      "version_id": "v_20260722T220020Z",
+      "artifact_path": "models/model_v_20260722T220020Z.pkl",
+      "trained_at": "20260722T220020Z",
+      "reason": "manual",
+      "metrics": {
+        "rmse": 148109076.8268582,
+        "mae": 65909954.54793001,
+        "r2": 0.5846315970441909
+      },
+      "n_train_rows": 1017,
+      "n_test_rows": 255
+    }
+  ],
+  "active_version": "v_20260722T220020Z"
+}
