@@ -11,14 +11,18 @@ house_price_project/
 │   ├── preprocessing.py       # shared cleaning/feature-engineering (train & monitor use the same logic)
 │   ├── train.py               # trains + versions + saves a model
 │   ├── monitor.py             # simulates batches, checks drift/RMSE, retrains when triggered
-│   └── dashboard_content.py   # the monitoring dashboard UI (rendered only after login)
+│   └── views/                 # multi-page Streamlit UI (rendered only after login)
+│       ├── common.py          # shared paths + active-model loader
+│       ├── overview.py        # Overview page (summary + headline metrics)
+│       ├── prediction.py      # Live Prediction page (the prediction form)
+│       └── monitoring.py      # Monitoring Dashboard page (RMSE/PSI charts + tables)
 ├── models/
 │   ├── registry.json          # tracks every trained version + which one is active
 │   └── model_*.pkl             # versioned model artifacts
 ├── monitoring/
 │   └── monitoring_log.csv     # per-batch RMSE / PSI / retrain history (created on first run)
 ├── api.py                     # FastAPI prediction endpoint
-├── app.py                     # Streamlit entry point: landing page -> login -> dashboard
+├── app.py                     # Streamlit entry point: landing -> login -> 3-page navigation
 ├── auth_config.yaml           # login credentials (DEMO — change before real use)
 └── README.md
 ```

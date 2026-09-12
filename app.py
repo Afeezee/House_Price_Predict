@@ -1,10 +1,16 @@
 """
-Main entry point for the app: landing page -> login -> dashboard.
+Main entry point for the app: landing page -> login -> multi-page navigation.
 
 Run: streamlit run app.py
 
 Default demo login: username "bassey", password "changeme123"
 (defined in auth_config.yaml — change before any real deployment or demo)
+
+After login, a 3-page app is shown via the modern st.navigation / st.Page API:
+  1. Overview            — presentation-friendly summary (shown first)
+  2. Live Prediction     — the prediction form on its own
+  3. Monitoring Dashboard — RMSE/PSI trends, retrain view, and log/version tables
+The user authenticates once; navigation between pages does not re-prompt.
 """
 
 import sys
@@ -17,7 +23,10 @@ from yaml.loader import SafeLoader
 
 ROOT = Path(__file__).resolve().parent
 sys.path.append(str(ROOT))
-from src.dashboard_content import render_dashboard
+
+from src.views.monitoring import render_monitoring
+from src.views.overview import render_overview
+from src.views.prediction import render_prediction
 
 st.set_page_config(page_title="House Price Monitor", page_icon="🏠", layout="wide")
 
@@ -73,10 +82,19 @@ def render_landing():
 
 def main():
     if st.session_state.get("authentication_status"):
+        pages = [
+            st.Page(render_overview, title="Overview", icon="🏠", default=True),
+            st.Page(render_prediction, title="Live Prediction", icon="🔮"),
+            st.Page(render_monitoring, title="Monitoring Dashboard", icon="📊"),
+        ]
+        pg = st.navigation(pages)
+
         with st.sidebar:
+            st.divider()
             st.write(f"Signed in as **{st.session_state.get('name')}**")
             authenticator.logout("Log out", "sidebar")
-        render_dashboard()
+
+        pg.run()
     else:
         render_landing()
 

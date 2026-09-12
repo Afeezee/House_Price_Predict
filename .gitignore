@@ -28,3 +28,6 @@ ENV/
 Thumbs.db
 .idea/
 .vscode/
+
+# Excel temp lock files
+~$*
